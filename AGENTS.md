@@ -2,9 +2,9 @@
 
 ## Project
 
-Health Mini-App: a Node.js + Express 5 web app with a JSON API documented in `openapi.yaml` and a plain HTML/CSS/JavaScript frontend in `public/`. This is a course project for beginners, who must be able to understand and explain all of the code.
+Menty-Heal - a mental health mini journal: a Node.js + Express 5 web app with a JSON API documented in `openapi.yaml` and a plain HTML/CSS/JavaScript frontend in `public/`. This is a course project for beginners, who must be able to understand and explain all of the code.
 
-Health topic of this app: TODO (describe your topic and main resource in one or two sentences)
+Health topic of this app: Helps you spot daily emotional patterns by tracking your mood, its 1–10 intensity scale and the time of day.
 
 ## Commands
 

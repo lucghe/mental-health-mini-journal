@@ -5,6 +5,6 @@ import app from './app.js';
 const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
-    console.log(`Health Mini-App running at http://localhost:${port}`);
+    console.log(`Menty-Heal: Mental Health Mini-Journal running at http://localhost:${port}`);
     console.log(`API documentation at http://localhost:${port}/api-docs`);
 });

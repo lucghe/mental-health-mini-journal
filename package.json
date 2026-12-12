@@ -1,7 +1,7 @@
 {
-  "name": "health-mini-app",
+  "name": "mental-health-mini-journal",
   "version": "1.0.0",
-  "description": "Health Mini-App: a small web app with a documented JSON API, automated tests and continuous deployment.",
+  "description": "Menty-Heal - Journal Your Patterns.",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -17,6 +17,7 @@
     "enabled": false
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
     "swagger-ui-express": "^5.0.1"
   },
@@ -25,5 +26,8 @@
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "supertest": "^7.3.2"
+  },
+  "allowScripts": {
+    "@scarf/scarf@1.4.0": true
   }
 }

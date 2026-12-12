@@ -7,4 +7,5 @@
 ### Check if the server is running
 GET {{baseUrl}}/api/status
 
-### TODO: add requests for your own endpoints
+### Get all journal entries
+GET {{baseUrl}}/api/journalEntries

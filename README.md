@@ -1,8 +1,8 @@
-# Health Mini-App
+# Menty-Heal: Mental Health Mini-Journal
 
-TODO: the name of your app and one or two sentences about your health topic.
+Menty-Heal: Mental Health Mini-Journal helps you spot daily emotional patterns by tracking your mood, its 1–10 intensity scale and the time of day.
 
-- **Author:** TODO (your full name)
+- **Author:** Lucian-Viorel Gheorghita
 - **Live URL:** TODO (your Azure App Service URL)
 
 All data in this app is synthetic example data.

@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: Health Mini-App API
+  title: Menty-Heal - Mental Health Mini-Journal API
   version: 1.0.0
   description: |
-    TODO: describe your health topic and what your API provides.
+    Helps you spot daily emotional patterns by tracking your mood, its 1–10 intensity scale and the time of day.
     All data in this app is synthetic example data.
 paths:
   /api/status:

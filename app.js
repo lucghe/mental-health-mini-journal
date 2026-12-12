@@ -1,6 +1,7 @@
 import path from 'node:path';
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
+import cookieParser from 'cookie-parser';
 
 // The Express app is defined in this file and exported at the end.
 // index.js imports it to start the server; the tests in test/ import it
@@ -9,6 +10,9 @@ const app = express();
 
 // Parse JSON request bodies (needed for POST / PUT requests with JSON data).
 app.use(express.json());
+
+// Use cookie parser
+app.use(cookieParser());
 
 // Serve the frontend (HTML, CSS, JavaScript, images) from the public folder.
 // import.meta.dirname is the folder of this file, so this also works
@@ -28,6 +32,30 @@ app.get('/api/status', (req, res) => {
     res.json({ status: 'ok' });
 });
 
-// TODO: add your own routes here.
+// Journal entries and route
+const journalEntries = [
+    { id: 1, mood: 'Calm', scale: 8, timeOfDay: 'morning' },
+    { id: 2, mood: 'Axious', scale: 6, timeOfDay: 'evening' },
+];
+
+app.get('/api/journalEntries', (req, res) => { res.json(journalEntries);});
+
+// Cookies
+app.get('/api/cookies', (req, res) => {
+    // Read cookies
+    let counter = req.cookies['visitCounter'];
+    console.log("Current counter value: ", counter);
+    if (isNaN(counter)) counter = 0;
+    counter++; // increase
+    console.log("New counter value: ", counter);
+    // Set cookie
+    res.cookie('visitCounter', counter, {
+        maxAge: 2 * 60 * 60 * 1000, // 2h
+        httpOnly: true, // not readable by JS in browser
+        sameSite: 'lax', // not sent with forms, iamges or fetch from other sites
+        // secure: true, // only send via HTTPS (to be enabled when deployed)
+    });
+    res.send(`Cookie was set to ${counter}`);
+});
 
 export default app;
