@@ -3,7 +3,7 @@
 Menty-Heal: Mental Health Mini-Journal helps you spot daily emotional patterns by tracking your mood, its 1–10 intensity scale and the time of day.
 
 - **Author:** Lucian-Viorel Gheorghita
-- **Live URL:** TODO (your Azure App Service URL)
+- **Live URL:** https://cd261516-11428.node.ustp.cloud
 
 All data in this app is synthetic example data.
 
