@@ -1,0 +1,10 @@
+#!/bin/sh
+# Git runs this script before every commit.
+# If a command in this script fails, the commit is cancelled.
+
+# Git apps on macOS (e.g., VS Code or GitHub Desktop started from the Dock)
+# may not find npm. Add the usual Node.js and Homebrew install folders.
+export PATH="$PATH:/usr/local/bin:/opt/homebrew/bin"
+
+# To activate the check (milestone M2), remove the # at the start of the next line:
+# npm run lint && npm test

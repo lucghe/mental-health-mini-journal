@@ -1,0 +1,10 @@
+# Send test requests to your API directly from VS Code.
+# Requires the "REST Client" extension: click "Send Request" above a request.
+# Start the server first (npm run dev).
+
+@baseUrl = http://localhost:3000
+
+### Check if the server is running
+GET {{baseUrl}}/api/status
+
+### TODO: add requests for your own endpoints

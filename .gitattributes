@@ -1,0 +1,6 @@
+# Normalize line endings in the repository
+* text=auto
+
+# Shell scripts (e.g., Git hooks) must use LF line endings, also on Windows
+.githooks/* text eol=lf
+*.sh text eol=lf

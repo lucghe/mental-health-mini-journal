@@ -1,0 +1,29 @@
+{
+  "name": "health-mini-app",
+  "version": "1.0.0",
+  "description": "Health Mini-App: a small web app with a documented JSON API, automated tests and continuous deployment.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
+  },
+  "author": "",
+  "license": "MIT",
+  "scarfSettings": {
+    "enabled": false
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "supertest": "^7.3.2"
+  }
+}

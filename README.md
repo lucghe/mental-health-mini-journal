@@ -1,0 +1,47 @@
+# Health Mini-App
+
+TODO: the name of your app and one or two sentences about your health topic.
+
+- **Author:** TODO (your full name)
+- **Live URL:** TODO (your Azure App Service URL)
+
+All data in this app is synthetic example data.
+
+## Getting Started
+
+Requirements: [Node.js](https://nodejs.org/) (LTS version) and Git. Alternative without local installation: open the repository in GitHub Codespaces.
+
+```
+npm install
+npm test
+npm run dev
+```
+
+Then open http://localhost:3000 in your browser. The API documentation is available at http://localhost:3000/api-docs.
+
+| Command | What it does |
+|---|---|
+| `npm start` | Start the server |
+| `npm run dev` | Start the server and restart it automatically when you save a file |
+| `npm test` | Run the automated tests in `test/` |
+| `npm run lint` | Check the code for common mistakes |
+
+## API Overview
+
+TODO: list your endpoints (method, path, short description). The full documentation is in `openapi.yaml`.
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/api/status` | Check if the server is running |
+
+## AI Log
+
+TODO: keep this short (max. half a page).
+
+- **Tools used:** (e.g., GitHub Copilot in VS Code, agent mode, model …)
+- **Key prompts:** 3–5 prompts that shaped your project
+- **What the AI got wrong:** at least one example, and how you noticed and fixed it
+
+## License
+
+Released under the MIT license; see the LICENSE file. Based on a template from the University of Applied Sciences St. Pölten (USTP).

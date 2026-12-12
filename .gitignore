@@ -1,0 +1,26 @@
+# Dependencies (restore with: npm install)
+node_modules/
+
+# Environment files with secrets (never commit them)
+.env
+*.env
+
+# Local databases
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Visual Studio Code (keep shared recommendations)
+.vscode/*
+!.vscode/extensions.json

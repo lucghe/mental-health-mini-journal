@@ -1,0 +1,15 @@
+{
+    "name": "Health Mini-App",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:26",
+    "forwardPorts": [3000],
+    "postCreateCommand": "npm install",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "dbaeumer.vscode-eslint",
+                "humao.rest-client",
+                "ms-azuretools.vscode-azureappservice"
+            ]
+        }
+    }
+}
