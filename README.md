@@ -29,11 +29,14 @@ Then open http://localhost:3000 in your browser. The API documentation is availa
 
 ## API Overview
 
-TODO: list your endpoints (method, path, short description). The full documentation is in `openapi.yaml`.
+The full OpenAPI specification is in [`openapi.yaml`](./openapi.yaml) and Swagger UI is available at http://localhost:3000/api-docs.
 
 | Method | Path | Description |
 |---|---|---|
 | GET | `/api/status` | Check if the server is running |
+| GET | `/api/journalEntries` | Get all journal entries |
+| GET | `/api/journalEntries/:id` | Get a journal entry by numeric ID |
+| GET | `/api/cookies` | Increment and set the `visitCounter` cookie |
 
 ## AI Log
 
