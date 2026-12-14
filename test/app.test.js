@@ -14,6 +14,12 @@ test('Check if /api/journalEntries/1 returns the correct reading', async() => {
     assert.equal(response.body.id, 1);
 });
 
+test('Check for a missing reading', async () => {
+    const response = await request(app).get('/api/journalEntries/101010');
+
+    assert.equal(response.status, 404);
+});
+
 test('GET /api/status responds with status ok', async () => {
     const response = await request(app).get('/api/status');
 
