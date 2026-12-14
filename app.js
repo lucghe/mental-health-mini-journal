@@ -42,6 +42,17 @@ const journalEntries = [
 
 app.get('/api/journalEntries', (req, res) => { res.json(journalEntries);});
 
+app.get('/api/journalEntries/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const entry = journalEntries.find((journalEntry) => journalEntry.id === id);
+
+    if (!entry) {
+        return res.status(404).json({ error: 'Journal entry not found' });
+    }
+
+    return res.json(entry);
+});
+
 // Cookies
 app.get('/api/cookies', (req, res) => {
     // Read cookies

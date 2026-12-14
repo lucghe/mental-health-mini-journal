@@ -13,4 +13,22 @@ test('GET /api/status responds with status ok', async () => {
     assert.equal(response.body.status, 'ok');
 });
 
-// TODO: add tests for your own endpoints, including error cases (e.g., 404).
+test('GET /api/journalEntries/:id returns a journal entry', async () => {
+    const response = await request(app).get('/api/journalEntries/2');
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(response.body, {
+        id: 2,
+        mood: 'Anxious',
+        scale: 6,
+        day: '2026-12-14',
+        timeOfDay: 'Afternoon',
+    });
+});
+
+test('GET /api/journalEntries/:id returns 404 for an unknown entry', async () => {
+    const response = await request(app).get('/api/journalEntries/999');
+
+    assert.equal(response.status, 404);
+    assert.deepEqual(response.body, { error: 'Journal entry not found' });
+});

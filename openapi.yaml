@@ -18,7 +18,29 @@ paths:
                 $ref: '#/components/schemas/Status'
               example:
                 status: ok
-  # TODO: document your own endpoints here (update this spec first, then the code).
+  /api/journalEntries/{id}:
+    get:
+      summary: Get a specific journal entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Numeric ID of the journal entry
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: The requested journal entry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        '404':
+          description: Journal entry not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     Status:
@@ -28,3 +50,37 @@ components:
           type: string
       required:
         - status
+    JournalEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        mood:
+          type: string
+        scale:
+          type: integer
+          minimum: 1
+          maximum: 10
+        day:
+          type: string
+          format: date
+        timeOfDay:
+          type: string
+          enum:
+            - Morning
+            - Afternoon
+            - Evening
+            - Night
+      required:
+        - id
+        - mood
+        - scale
+        - day
+        - timeOfDay
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
