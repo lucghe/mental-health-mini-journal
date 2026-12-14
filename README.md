@@ -45,6 +45,8 @@ The full OpenAPI specification is in [`openapi.yaml`](./openapi.yaml) and Swagge
   - "Explain the structure of this project."
   - "Extend openapi.yaml with a route to get a specific journal entry from our Menty-Heal logs."
   - "Document the API in the README."
+  - "Please add tests for everything."
+- **Testing collaboration:** I asked the AI to broaden the tests to cover the app. It reviewed the existing routes and tests, then expanded `test/app.test.js` to cover the frontend, API documentation, journal endpoints, and cookie behavior, including error cases. We verified the changes by running `npm test` and `npm run lint`; both passed.
 - **What the AI got wrong:** The AI initially added the specific journal-entry route but did not update the README API overview in that step. I noticed the remaining placeholder and asked the AI to document the API in the README. The AI then added the route to the README.
 
 ## License
