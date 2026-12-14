@@ -13,7 +13,7 @@ async function loadJournalEntries() {
         list.innerHTML = '';
         for (const entry of journalEntries) {
             const item = document.createElement('li');
-            item.textContent = `${entry.mood} - ${entry.scale}/10 - ${entry.timeOfDay}`;
+            item.textContent = `${entry.day} - ${entry.timeOfDay}: ${entry.mood} - ${entry.scale}/10`;
             list.append(item);
         }
     } catch (error) {

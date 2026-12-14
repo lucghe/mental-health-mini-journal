@@ -1,6 +1,7 @@
 # Menty-Heal: Mental Health Mini-Journal
 
-Menty-Heal: Mental Health Mini-Journal helps you spot daily emotional patterns by tracking your mood, its 1–10 intensity scale and the time of day.
+Menty-Heal: Mental Health Mini-Journal helps you spot daily emotional patterns by tracking your primary mood and its intensity on a scale 1–10, as well as the date and time of day.
+
 
 - **Author:** Lucian-Viorel Gheorghita
 - **Live URL:** https://cd261516-11428.node.ustp.cloud

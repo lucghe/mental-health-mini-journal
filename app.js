@@ -34,8 +34,10 @@ app.get('/api/status', (req, res) => {
 
 // Journal entries and route
 const journalEntries = [
-    { id: 1, mood: 'Calm', scale: 8, timeOfDay: 'morning' },
-    { id: 2, mood: 'Axious', scale: 6, timeOfDay: 'evening' },
+    { id: 1, mood: 'Calm', scale: 8, day: "2026-12-14", timeOfDay: 'Morning' },
+    { id: 2, mood: 'Anxious', scale: 6, day: "2026-12-14", timeOfDay: 'Afternoon' },
+    { id: 3, mood: 'Anxious', scale: 3, day: "2026-12-14", timeOfDay: 'Evening' },
+    { id: 4, mood: 'Calm', scale: 4, day: "2026-12-14", timeOfDay: 'Night' },
 ];
 
 app.get('/api/journalEntries', (req, res) => { res.json(journalEntries);});

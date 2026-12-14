@@ -3,7 +3,7 @@ info:
   title: Menty-Heal - Mental Health Mini-Journal API
   version: 1.0.0
   description: |
-    Helps you spot daily emotional patterns by tracking your mood, its 1–10 intensity scale and the time of day.
+    Helps you spot daily emotional patterns by tracking your primary mood and its intensity on a scale 1–10, as well as the date and time of day.
     All data in this app is synthetic example data.
 paths:
   /api/status:
