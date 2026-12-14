@@ -10,7 +10,7 @@ test('GET / serves the frontend', async () => {
     const response = await request(app).get('/');
 
     assert.equal(response.status, 200);
-    assert.match(response.text, /Menty-Heal/);
+    assert.match(response.text, /Menty-Heals/);
 });
 
 test('GET /openapi.yaml serves the API specification', async () => {
