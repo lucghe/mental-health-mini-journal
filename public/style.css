@@ -12,6 +12,27 @@ h1 {
     color: #0b5394;
 }
 
+.entry-form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 30rem;
+}
+
+.entry-form input,
+.entry-form select,
+.entry-form button {
+    font: inherit;
+    padding: 0.5rem;
+}
+
+.entry-form button {
+    justify-self: start;
+}
+
+#form-message {
+    min-height: 1.5em;
+}
+
 footer {
     margin-top: 2rem;
     font-size: 0.9rem;

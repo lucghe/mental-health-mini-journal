@@ -13,9 +13,33 @@
         <p>Helps you spot daily emotional patterns by tracking your primary mood and its intensity on a scale 1–10, as well as the date and time of day.</p>
     </header>
     <main>
-        <section>
-            <h2>Entries</h2>
-            <!-- TODO: show the data from your API here -->
+        <section aria-labelledby="add-entry-heading">
+            <h2 id="add-entry-heading">Add a journal entry</h2>
+            <form id="entry-form" class="entry-form">
+                <label for="mood">Mood</label>
+                <input id="mood" name="mood" type="text" required>
+
+                <label for="scale">Intensity (1–10)</label>
+                <input id="scale" name="scale" type="number" min="1" max="10" step="1" required>
+
+                <label for="day">Date</label>
+                <input id="day" name="day" type="date" required>
+
+                <label for="timeOfDay">Time of day</label>
+                <select id="timeOfDay" name="timeOfDay" required>
+                    <option value="">Select a time of day</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                    <option value="Night">Night</option>
+                </select>
+
+                <button type="submit">Add journal entry</button>
+            </form>
+            <p id="form-message" role="status" aria-live="polite"></p>
+        </section>
+        <section aria-labelledby="entries-heading">
+            <h2 id="entries-heading">Entries</h2>
             <ul id="entries"></ul>
         </section>
     </main>

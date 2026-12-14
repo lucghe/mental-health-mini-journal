@@ -11,6 +11,12 @@ test('GET / serves the frontend', async () => {
 
     assert.equal(response.status, 200);
     assert.match(response.text, /Menty-Heal/);
+    assert.match(response.text, /Add a journal entry/);
+    assert.match(response.text, /id="entry-form"/);
+    assert.match(response.text, /name="mood"/);
+    assert.match(response.text, /name="scale"/);
+    assert.match(response.text, /name="day"/);
+    assert.match(response.text, /name="timeOfDay"/);
 });
 
 test('GET /openapi.yaml serves the API specification', async () => {
@@ -18,6 +24,8 @@ test('GET /openapi.yaml serves the API specification', async () => {
 
     assert.equal(response.status, 200);
     assert.match(response.text, /openapi: 3\.1\.0/);
+    assert.match(response.text, /\/api\/journalEntries:/);
+    assert.match(response.text, /Add a journal entry/);
     assert.match(response.text, /\/api\/journalEntries\/\{id\}/);
 });
 
@@ -102,4 +110,47 @@ test('GET /api/cookies resets an invalid counter to 1', async () => {
     assert.equal(response.status, 200);
     assert.equal(response.text, 'Cookie was set to 1');
     assert.match(response.headers['set-cookie'][0], /visitCounter=1/);
+});
+
+test('POST /api/journalEntries creates an entry that can be retrieved', async () => {
+    const newEntry = {
+        mood: '  Hopeful  ',
+        scale: 7,
+        day: '2026-12-15',
+        timeOfDay: 'Morning',
+    };
+    const response = await request(app)
+        .post('/api/journalEntries')
+        .send(newEntry);
+
+    assert.equal(response.status, 201);
+    assert.deepEqual(response.body, {
+        id: 5,
+        mood: 'Hopeful',
+        scale: 7,
+        day: '2026-12-15',
+        timeOfDay: 'Morning',
+    });
+
+    const savedEntry = await request(app).get(`/api/journalEntries/${response.body.id}`);
+    assert.equal(savedEntry.status, 200);
+    assert.deepEqual(savedEntry.body, response.body);
+});
+
+test('POST /api/journalEntries rejects invalid fields', async () => {
+    const invalidEntries = [
+        { mood: ' ', scale: 5, day: '2026-12-15', timeOfDay: 'Morning' },
+        { mood: 'Calm', scale: 0, day: '2026-12-15', timeOfDay: 'Morning' },
+        { mood: 'Calm', scale: 5, day: '2026-02-30', timeOfDay: 'Morning' },
+        { mood: 'Calm', scale: 5, day: '2026-12-15', timeOfDay: 'Midday' },
+    ];
+
+    for (const invalidEntry of invalidEntries) {
+        const response = await request(app)
+            .post('/api/journalEntries')
+            .send(invalidEntry);
+
+        assert.equal(response.status, 400);
+        assert.deepEqual(response.body, { error: 'Invalid journal entry' });
+    }
 });

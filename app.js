@@ -39,8 +39,48 @@ const journalEntries = [
     { id: 3, mood: 'Anxious', scale: 3, day: "2026-12-14", timeOfDay: 'Evening' },
     { id: 4, mood: 'Calm', scale: 4, day: "2026-12-14", timeOfDay: 'Night' },
 ];
+let nextJournalEntryId = Math.max(...journalEntries.map((entry) => entry.id)) + 1;
+const timeOfDayOptions = ['Morning', 'Afternoon', 'Evening', 'Night'];
+
+function isValidDay(day) {
+    if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+        return false;
+    }
+
+    const date = new Date(`${day}T00:00:00.000Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === day;
+}
 
 app.get('/api/journalEntries', (req, res) => { res.json(journalEntries);});
+
+app.post('/api/journalEntries', (req, res) => {
+    const { mood, scale, day, timeOfDay } = req.body ?? {};
+    const hasObjectBody = req.body !== null
+        && typeof req.body === 'object'
+        && !Array.isArray(req.body);
+
+    if (!hasObjectBody
+        || typeof mood !== 'string'
+        || mood.trim() === ''
+        || !Number.isInteger(scale)
+        || scale < 1
+        || scale > 10
+        || !isValidDay(day)
+        || !timeOfDayOptions.includes(timeOfDay)) {
+        return res.status(400).json({ error: 'Invalid journal entry' });
+    }
+
+    const entry = {
+        id: nextJournalEntryId++,
+        mood: mood.trim(),
+        scale,
+        day,
+        timeOfDay,
+    };
+    journalEntries.push(entry);
+
+    return res.status(201).json(entry);
+});
 
 app.get('/api/journalEntries/:id', (req, res) => {
     const id = Number(req.params.id);

@@ -18,6 +18,44 @@ paths:
                 $ref: '#/components/schemas/Status'
               example:
                 status: ok
+  /api/journalEntries:
+    get:
+      summary: Get all journal entries
+      responses:
+        '200':
+          description: The journal entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JournalEntry'
+    post:
+      summary: Add a journal entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewJournalEntry'
+            example:
+              mood: Hopeful
+              scale: 7
+              day: '2026-12-14'
+              timeOfDay: Morning
+      responses:
+        '201':
+          description: The created journal entry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JournalEntry'
+        '400':
+          description: The journal entry has invalid fields
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /api/journalEntries/{id}:
     get:
       summary: Get a specific journal entry
@@ -43,6 +81,31 @@ paths:
                 $ref: '#/components/schemas/Error'
 components:
   schemas:
+    NewJournalEntry:
+      type: object
+      properties:
+        mood:
+          type: string
+          minLength: 1
+        scale:
+          type: integer
+          minimum: 1
+          maximum: 10
+        day:
+          type: string
+          format: date
+        timeOfDay:
+          type: string
+          enum:
+            - Morning
+            - Afternoon
+            - Evening
+            - Night
+      required:
+        - mood
+        - scale
+        - day
+        - timeOfDay
     Status:
       type: object
       properties:
