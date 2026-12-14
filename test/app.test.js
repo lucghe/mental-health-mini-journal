@@ -6,6 +6,14 @@ import app from '../app.js';
 // Run all tests with: npm test
 // supertest sends a request to the Express app without starting a real server.
 
+test('Check if /api/journalEntries/1 returns the correct reading', async() => {
+    // Act: send the request
+    const response = await request(app).get('/api/journalEntries/1');
+    // Assert: check the response
+    assert.equal(response.status, 200);
+    assert.equal(response.body.id, 1);
+});
+
 test('GET /api/status responds with status ok', async () => {
     const response = await request(app).get('/api/status');
 

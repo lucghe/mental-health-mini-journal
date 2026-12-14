@@ -40,11 +40,12 @@ The full OpenAPI specification is in [`openapi.yaml`](./openapi.yaml) and Swagge
 
 ## AI Log
 
-TODO: keep this short (max. half a page).
-
-- **Tools used:** (e.g., GitHub Copilot in VS Code, agent mode, model …)
-- **Key prompts:** 3–5 prompts that shaped your project
-- **What the AI got wrong:** at least one example, and how you noticed and fixed it
+- **Tools used:** GitHub Copilot in VS Code
+- **Key prompts:**
+  - "Explain the structure of this project."
+  - "Extend openapi.yaml with a route to get a specific journal entry from our Menty-Heal logs."
+  - "Document the API in the README."
+- **What the AI got wrong:** The AI initially added the specific journal-entry route but did not update the README API overview in that step. I noticed the remaining placeholder and asked the AI to document the API in the README. The AI then added the route to the README.
 
 ## License
 
